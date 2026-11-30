@@ -190,8 +190,10 @@ def main() -> None:
             with args.output.open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(recovered_row, ensure_ascii=False) + "\n")
             recovered += 1
-        print(f"revalidated={recovered} remaining_invalid={sum(
-            row.get('validation') == 'invalid_draft' for row in latest.values()) - recovered}")
+        remaining_invalid = sum(
+            row.get("validation") == "invalid_draft" for row in latest.values()
+        ) - recovered
+        print(f"revalidated={recovered} remaining_invalid={remaining_invalid}")
         return
     done = {number for number, row in latest.items()
             if not args.retry_invalid or row.get("validation") == "source_spans_verified"}
