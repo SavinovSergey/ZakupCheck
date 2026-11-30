@@ -13,11 +13,13 @@ dev = [
     "pytest>=8.0",
     "numpy>=1.26",
     "rank-bm25>=0.2.2",
+    "openpyxl>=3.1",
 ]
 fas = [
     "pypdf>=4.0",
     "fonttools>=4.0",
     "mammoth>=1.8",
+    "openpyxl>=3.1",
 ]
 retrieval = [
     "rank-bm25>=0.2.2",

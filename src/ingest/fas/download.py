@@ -33,6 +33,7 @@ from ingest.fas.extract import (
     heavy_kind,
     normalize_text,
     safe_unpack_zip,
+    sniff_format,
 )
 
 USER_AGENT = "ZakupCheck/0.1 (+local research; respectful crawl; FAS eval ingest)"
@@ -40,10 +41,11 @@ EIS_BASE = "https://zakupki.gov.ru"
 # После успешного ответа — короткая пауза. Длинная пауза (sleep_s) — между жалобами и после 403.
 SUCCESS_PAUSE_S = 0.1
 MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
+MAX_FILENAME_BYTES = 180  # Linux ограничивает один компонент пути 255 байтами.
 # После 403 не переключаемся на соседние URL: ждём и повторяем тот же запрос.
 FORBIDDEN_COOLDOWN_S = (20, 40)
 
-COMPLAINT_NUM_RE = re.compile(r"complaintNumber=(\d+)", re.I)
+COMPLAINT_NUM_RE = re.compile(r"complaintNumber=([0-9AАG]+)", re.I)
 COMPLAINT_ID_RE = re.compile(r"complaintId=(\d+)", re.I)
 REG_NUMBER_RE = re.compile(
     r"(?:regNumber|reestrNumber|purchaseNumber|orderNumber)=(\d{18,19})",
@@ -157,6 +159,9 @@ def http_get(
     ctx: ssl.SSLContext | None = None
     if insecure:
         ctx = ssl._create_unverified_context()  # noqa: S323 — явный флаг --insecure
+    # urllib.request ожидает ASCII URL. В ЕИС встречаются сырые кириллические
+    # символы в query-параметрах, в том числе complaintNumber.
+    url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%")
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers=headers)
@@ -615,17 +620,17 @@ async def attach_notices_async(
     notice_out_root = Path(notice_out_root)
     notice_out_root.mkdir(parents=True, exist_ok=True)
 
-    from ingest.notices.download import fetch_notice_async
+    from ingest.notices.download import fetch_notice_async, notice_complete
 
     own_tasks = heavy_tasks is None
     tasks: list = [] if own_tasks else heavy_tasks
     try:
         for pid in pids:
             npath = notice_out_root / pid
-            if (npath / "meta.json").exists():
+            if notice_complete(npath):
                 print(f"Link existing notice {pid} → {npath}", file=sys.stderr)
             elif fetch_missing:
-                print(f"Fetching linked notice {pid} …", file=sys.stderr)
+                print(f"Fetching missing/partial notice {pid} …", file=sys.stderr)
                 npath = await fetch_notice_async(
                     pid,
                     notice_out_root,
@@ -733,7 +738,11 @@ class _AnchorCollector(HTMLParser):
         # не скачивать ссылки «перейти в реестр жалоб» / поиск
         junk = any(
             x in href_l
-            for x in ("/epz/complaint/search", "searchstring=", "results.html")
+            for x in (
+                "/epz/complaint/search", "searchstring=", "results.html",
+                "/complaint-information.html", "/common-info.html",
+                "/documents-info.html",
+            )
         )
         if interesting and not junk:
             self.links.append(DocLink(url=absolute_url(self._href), title=title))
@@ -775,7 +784,7 @@ def guess_filename(url: str, title: str | None, content_type: str, index: int) -
     # from title
     if title:
         t = title.strip()
-        for ext in (".pdf", ".docx", ".doc", ".odt", ".rtf", ".zip", ".html"):
+        for ext in (".pdf", ".docx", ".doc", ".odt", ".rtf", ".zip", ".html", ".xlsx"):
             if t.lower().endswith(ext):
                 return _safe_name(t)
         # content-type hint
@@ -798,6 +807,7 @@ def _ext_from_ctype(ctype: str) -> str:
         "text/html": ".html",
         "text/plain": ".txt",
         "application/zip": ".zip",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ".xlsx",
     }
     return mapping.get(ctype, "")
 
@@ -805,11 +815,17 @@ def _ext_from_ctype(ctype: str) -> str:
 def _safe_name(name: str) -> str:
     name = name.replace("\x00", "").strip().replace("/", "_").replace("\\", "_")
     name = re.sub(r"\s+", " ", name)
-    if len(name) > 180:
-        stem = Path(name).stem[:150]
-        suffix = Path(name).suffix
-        name = stem + suffix
-    return name or "file.bin"
+    if not name:
+        return "file.bin"
+    suffix = Path(name).suffix
+    stem = name[: -len(suffix)] if suffix else name
+    suffix_bytes = len(suffix.encode("utf-8"))
+    if suffix_bytes >= MAX_FILENAME_BYTES:
+        suffix = ".bin"
+        suffix_bytes = len(suffix)
+    budget = MAX_FILENAME_BYTES - suffix_bytes
+    stem = stem.encode("utf-8")[:budget].decode("utf-8", errors="ignore").rstrip(" .")
+    return (stem or "file") + suffix
 
 
 def complaint_dir(out_root: Path, complaint_number: str) -> Path:
@@ -879,10 +895,38 @@ async def download_listed_documents(
     """Скачать вложения по одному. Тяжёлый разбор ставится в heavy_tasks и не ждётся."""
     files_dir = out_dir / "files"
     files_dir.mkdir(parents=True, exist_ok=True)
+    previous: dict[str, dict] = {}
+    old_meta = out_dir / "meta.json"
+    if old_meta.is_file():
+        try:
+            raw = json.loads(old_meta.read_text(encoding="utf-8"))
+            previous = {
+                doc["url"]: doc
+                for doc in raw.get("documents", [])
+                if isinstance(doc, dict) and isinstance(doc.get("url"), str)
+            }
+        except (OSError, json.JSONDecodeError, AttributeError):
+            pass
     updated: list[dict] = []
     for i, doc in enumerate(meta.documents, start=1):
         url = doc["url"]
         title = doc.get("title")
+        cached = previous.get(url)
+        if cached and cached.get("status") == "downloaded":
+            rel = cached.get("path")
+            digest = cached.get("sha256")
+            if isinstance(rel, str) and isinstance(digest, str):
+                path = (out_dir / rel).resolve()
+                if path.is_relative_to(files_dir.resolve()) and path.is_file():
+                    try:
+                        current_digest = await asyncio.to_thread(
+                            lambda: hashlib.sha256(path.read_bytes()).hexdigest()
+                        )
+                    except OSError:
+                        current_digest = None
+                    if current_digest == digest:
+                        updated.append({**doc, **cached})
+                        continue
         if is_explicit_bin(url, title):
             updated.append({**doc, "status": "skipped", "reason": "bin"})
             meta.notes.append(f"skip bin: {title or url}")
@@ -996,8 +1040,16 @@ async def extract_all_files_async(
                 )
                 extracted.append({"source": source, "method": "pending", "heavy": kind})
                 continue
+        sheets: list[dict] = []
         try:
-            text, method = await asyncio.to_thread(extract_file, path)
+            if sniff_format(path) == "xlsx":
+                from ingest.fas.xlsx import extract_xlsx
+
+                csv_dir = out_dir / "tables" / hashlib.sha256(source.encode("utf-8")).hexdigest()[:16]
+                text, sheets = await asyncio.to_thread(extract_xlsx, path, csv_dir=csv_dir)
+                method = "xlsx-csv"
+            else:
+                text, method = await asyncio.to_thread(extract_file, path)
         except Exception as exc:  # noqa: BLE001
             extracted.append(
                 {
@@ -1052,14 +1104,19 @@ async def extract_all_files_async(
         out_path = text_dir / Path(text_stem).with_suffix(".txt")
         await asyncio.to_thread(_write_text, out_path, text + "\n")
         text_rel = out_path.relative_to(text_dir).as_posix()
-        extracted.append(
-            {
-                "source": source,
-                "text_path": f"text/{text_rel}",
-                "method": method,
-                "chars": len(text),
-            }
-        )
+        record = {
+            "source": source,
+            "text_path": f"text/{text_rel}",
+            "method": method,
+            "chars": len(text),
+        }
+        if sheets:
+            record["source_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+            record["sheets"] = [
+                {**item, "csv_path": str(Path(item["csv_path"]).relative_to(out_dir))}
+                for item in sheets
+            ]
+        extracted.append(record)
         if text:
             combined_parts.append(f"\n\n===== {source} =====\n\n{text}")
 
@@ -1094,6 +1151,7 @@ async def fetch_complaint_async(
     skip_download: bool = False,
     insecure: bool = False,
     heavy_tasks: list | None = None,
+    timings: dict[str, float] | None = None,
 ) -> Path:
     out_dir = complaint_dir(out_root, complaint_number)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1113,6 +1171,7 @@ async def fetch_complaint_async(
             timeout=timeout,
             skip_download=skip_download,
             insecure=insecure,
+            timings=timings,
         )
     finally:
         if own_tasks:
@@ -1130,6 +1189,7 @@ async def _fetch_complaint_body(
     timeout: float,
     skip_download: bool,
     insecure: bool,
+    timings: dict[str, float] | None = None,
 ) -> Path:
     meta: ComplaintMeta | None = None
     got_html = False
@@ -1156,6 +1216,7 @@ async def _fetch_complaint_body(
             card_url=final,
         )
 
+    card_started = time.perf_counter()
     for key in preferred:
         try:
             meta = await _try_card(key)
@@ -1211,6 +1272,8 @@ async def _fetch_complaint_body(
                 or n.startswith("card documents failed:")
             )
         ]
+        if timings is not None:
+            timings["card_s"] = round(time.perf_counter() - card_started, 2)
     if not got_html:
         # 403 не записываем как готовую карточку: иначе пакет больше её не возьмёт.
         notes = meta.notes if meta is not None else fallback_notes
@@ -1234,6 +1297,7 @@ async def _fetch_complaint_body(
         )
 
     if not skip_download and meta.documents:
+        attachments_started = time.perf_counter()
         meta = await download_listed_documents(
             meta,
             out_dir,
@@ -1242,7 +1306,12 @@ async def _fetch_complaint_body(
             insecure=insecure,
             heavy_tasks=tasks,
         )
+        if timings is not None:
+            timings["attachments_s"] = round(time.perf_counter() - attachments_started, 2)
+    extract_started = time.perf_counter()
     meta = await extract_all_files_async(meta, out_dir, heavy_tasks=tasks)
+    if timings is not None:
+        timings["extraction_s"] = round(time.perf_counter() - extract_started, 2)
     write_meta(meta, out_dir)
     return out_dir
 

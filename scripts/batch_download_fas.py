@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import csv
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -32,6 +33,8 @@ from ingest.fas.download import (  # noqa: E402
     finish_heavy,
 )
 
+NUMBER_RE = re.compile(r"[0-9AАG]+", re.I)
+
 
 def load_numbers(path: Path) -> list[str]:
     numbers: list[str] = []
@@ -45,7 +48,7 @@ def load_numbers(path: Path) -> list[str]:
         m = COMPLAINT_NUM_RE.search(line)
         if m:
             line = m.group(1)
-        elif not line.isascii() or not line.isdigit():
+        elif not NUMBER_RE.fullmatch(line):
             print(f"skip (неверный complaintNumber): {line}", file=sys.stderr)
             continue
         if line in seen:
@@ -55,8 +58,8 @@ def load_numbers(path: Path) -> list[str]:
     return numbers
 
 
-def complaint_ready(out_dir: Path) -> bool:
-    """Готова только жалоба с текстом карточки. Пустой meta после 403 берём снова."""
+def complaint_has_card(out_dir: Path) -> bool:
+    """Достаточно HTML-карточки для связывания с извещением."""
     meta_path = out_dir / "meta.json"
     if not meta_path.is_file():
         return False
@@ -73,6 +76,32 @@ def complaint_ready(out_dir: Path) -> bool:
         if isinstance(text_path, str) and (out_dir / text_path).is_file():
             return True
     return False
+
+
+def complaint_ready(out_dir: Path) -> bool:
+    """Карточка и все заявленные вложения доступны; частичные загрузки повторяем."""
+    if not complaint_has_card(out_dir):
+        return False
+    try:
+        raw = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    for doc in raw.get("documents") or []:
+        if not isinstance(doc, dict):
+            return False
+        if doc.get("status") == "skipped":
+            continue
+        if doc.get("status") != "downloaded":
+            return False
+        rel = doc.get("path")
+        if not isinstance(rel, str) or not (out_dir / rel).is_file():
+            return False
+    if any(
+        isinstance(entry, dict) and entry.get("method") in {"error", "pending"}
+        for entry in raw.get("extracted") or []
+    ):
+        return False
+    return True
 
 
 def summarize_dir(out_dir: Path) -> dict:
@@ -158,6 +187,12 @@ def write_report(rows: list[dict], report_jsonl: Path, report_csv: Path) -> None
         "extract_methods",
         "extract_errors",
         "notice_errors",
+        "card_s",
+        "attachments_s",
+        "extraction_s",
+        "complaint_s",
+        "notice_s",
+        "heavy_s",
         "meta_error",
         "notes",
         "error",
@@ -191,6 +226,10 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         required=True,
         help="Файл с номерами жалоб (по одному на строку)",
+    )
+    p.add_argument(
+        "--start-after", type=str,
+        help="Обрабатывать только номера после указанного номера в файле",
     )
     p.add_argument("--out-root", type=Path, default=Path("data/raw/fas"))
     p.add_argument("--notice-out-root", type=Path, default=Path("data/raw/notices"))
@@ -231,6 +270,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--timeout", type=float, default=15.0)
     p.add_argument(
+        "--workers", type=int, default=1,
+        help="Число одновременно обрабатываемых жалоб (по умолчанию 1; начните с 2)",
+    )
+    p.add_argument(
+        "--notices-only", action="store_true",
+        help="Не скачивать жалобы: связать уже загруженные с извещениями",
+    )
+    p.add_argument(
         "--max-pending-heavy",
         type=int,
         default=4,
@@ -245,13 +292,19 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = p.parse_args(argv)
 
-    if args.sleep < 0 or args.timeout <= 0 or args.max_pending_heavy <= 0:
-        p.error("--sleep должен быть >= 0, --timeout и --max-pending-heavy — > 0")
+    if args.sleep < 0 or args.timeout <= 0 or args.max_pending_heavy <= 0 or not 1 <= args.workers <= 2:
+        p.error("--sleep должен быть >= 0, --timeout и --max-pending-heavy — > 0; --workers — 1 или 2")
+    if args.notices_only and not args.with_notice:
+        p.error("--notices-only несовместим с --no-with-notice")
 
     if args.force:
         args.skip_existing = False
 
     numbers = load_numbers(args.numbers_file)
+    if args.start_after:
+        if args.start_after not in numbers:
+            p.error(f"--start-after {args.start_after}: номер не найден в файле")
+        numbers = numbers[numbers.index(args.start_after) + 1:]
     if not numbers:
         print(f"В {args.numbers_file} нет номеров", file=sys.stderr)
         return 2
@@ -270,14 +323,15 @@ def main(argv: list[str] | None = None) -> int:
     report_csv = args.report_dir / f"batch_{stamp}.csv"
 
     async def _run() -> None:
-        tasks: list = []
-        try:
-            await _each(tasks)
-        finally:
-            heavy_errors.extend(await finish_heavy(tasks))
+        semaphore = asyncio.Semaphore(args.workers)
+        sequential_heavy: list = []
+        # У нескольких жалоб может быть одно извещение. Не допускаем одновременной
+        # записи в его meta.json или повторной загрузки одних и тех же вложений.
+        notice_lock = asyncio.Lock()
 
-    async def _each(tasks: list) -> None:
-        for i, num in enumerate(numbers, 1):
+        async def _one(i: int, num: str) -> dict:
+          async with semaphore:
+            tasks: list = sequential_heavy if args.workers == 1 else []
             out_dir = args.out_root / num
             print(f"[{i}/{len(numbers)}] {num} …", file=sys.stderr)
             t0 = time.perf_counter()
@@ -285,27 +339,36 @@ def main(argv: list[str] | None = None) -> int:
                 "complaint_number": num,
                 "started_at": datetime.now(timezone.utc).isoformat(),
             }
-            complaint_downloaded = complaint_ready(out_dir)
+            complaint_downloaded = (
+                complaint_has_card(out_dir) if args.notices_only else complaint_ready(out_dir)
+            )
             try:
-                if args.skip_existing and complaint_downloaded:
+                if args.notices_only and not complaint_has_card(out_dir):
+                    raise RuntimeError("нет HTML-карточки жалобы для --notices-only")
+                if args.notices_only or (args.skip_existing and complaint_downloaded):
                     row["status"] = "skipped"
                     row.update(summarize_dir(out_dir))
                     if args.with_notice:
-                        linked = await attach_notices_async(
-                            out_dir,
-                            args.notice_out_root,
-                            fetch_missing=not args.link_only,
-                            sleep_s=args.sleep,
-                            timeout=args.timeout,
-                            insecure=args.insecure,
-                            heavy_tasks=tasks,
-                        )
+                        t_notice = time.perf_counter()
+                        async with notice_lock:
+                            linked = await attach_notices_async(
+                                out_dir,
+                                args.notice_out_root,
+                                fetch_missing=not args.link_only,
+                                sleep_s=args.sleep,
+                                timeout=args.timeout,
+                                insecure=args.insecure,
+                                heavy_tasks=tasks,
+                            )
+                        row["notice_s"] = round(time.perf_counter() - t_notice, 2)
                         row["notice_dirs"] = [str(p) for p in linked] or row.get(
                             "notice_dirs"
                         )
                         row["status"] = "skipped_linked"
                     print(f"  skip existing → {out_dir}", file=sys.stderr)
                 else:
+                    t_complaint = time.perf_counter()
+                    stage_timings: dict[str, float] = {}
                     path = await fetch_complaint_async(
                         num,
                         args.out_root,
@@ -314,20 +377,26 @@ def main(argv: list[str] | None = None) -> int:
                         skip_download=args.skip_download,
                         insecure=args.insecure,
                         heavy_tasks=tasks,
+                        timings=stage_timings,
                     )
+                    row.update(stage_timings)
+                    row["complaint_s"] = round(time.perf_counter() - t_complaint, 2)
                     row.update(summarize_dir(path))
                     row["status"] = "ok"
                     complaint_downloaded = True
                     if args.with_notice:
-                        linked = await attach_notices_async(
-                            path,
-                            args.notice_out_root,
-                            fetch_missing=not args.link_only,
-                            sleep_s=args.sleep,
-                            timeout=args.timeout,
-                            insecure=args.insecure,
-                            heavy_tasks=tasks,
-                        )
+                        t_notice = time.perf_counter()
+                        async with notice_lock:
+                            linked = await attach_notices_async(
+                                path,
+                                args.notice_out_root,
+                                fetch_missing=not args.link_only,
+                                sleep_s=args.sleep,
+                                timeout=args.timeout,
+                                insecure=args.insecure,
+                                heavy_tasks=tasks,
+                            )
+                        row["notice_s"] = round(time.perf_counter() - t_notice, 2)
                         row["notice_dirs"] = [str(p) for p in linked]
                         row.update(summarize_dir(path))
                     print(f"  ok → {path}", file=sys.stderr)
@@ -336,11 +405,11 @@ def main(argv: list[str] | None = None) -> int:
                 row["error"] = str(exc)
                 row.update(summarize_dir(out_dir))
                 print(f"  ERROR: {exc}", file=sys.stderr)
-            row["elapsed_s"] = round(time.perf_counter() - t0, 2)
-            rows.append(row)
-
-            if len(tasks) >= args.max_pending_heavy:
+            t_heavy = time.perf_counter()
+            if args.workers > 1 or len(tasks) >= args.max_pending_heavy:
                 heavy_errors.extend(await finish_heavy(tasks))
+            row["heavy_s"] = round(time.perf_counter() - t_heavy, 2)
+            row["elapsed_s"] = round(time.perf_counter() - t0, 2)
 
             # Внутри HTTP-клиента уже есть короткая пауза после успеха.
             # Здесь ждём только после ошибок; 403 уже имеет длинный backoff
@@ -349,6 +418,13 @@ def main(argv: list[str] | None = None) -> int:
                 RuntimeError(str(row.get("error") or ""))
             ):
                 await asyncio.sleep(args.sleep)
+            rows.append(row)
+            return row
+
+        try:
+            await asyncio.gather(*(_one(i, num) for i, num in enumerate(numbers, 1)))
+        finally:
+            heavy_errors.extend(await finish_heavy(sequential_heavy))
 
     fatal_error: str | None = None
     try:
@@ -356,6 +432,12 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:  # noqa: BLE001 — отчёт нужен даже при сбое оркестратора
         fatal_error = str(exc)
         print(f"FATAL: {exc}", file=sys.stderr)
+    except KeyboardInterrupt:
+        fatal_error = "Прервано пользователем; незавершённые жалобы повторятся при следующем запуске"
+        print(f"FATAL: {fatal_error}", file=sys.stderr)
+
+    order = {number: i for i, number in enumerate(numbers)}
+    rows.sort(key=lambda row: order[row["complaint_number"]])
 
     for row in rows:
         complaint_dir = row.get("complaint_dir")

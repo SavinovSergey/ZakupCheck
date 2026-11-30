@@ -8,6 +8,7 @@ import sys
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 from ingest.fas.download import (
     ComplaintMeta,
@@ -58,6 +59,61 @@ def notice_urls(procurement_id: str, kind: str) -> dict[str, str]:
         "common": f"{base}/common-info.html?{q}",
         "documents": f"{base}/documents.html?{q}",
     }
+
+
+def notice_complete(out_dir: Path) -> bool:
+    """A notice needs both EIS pages and every downloadable attachment."""
+    try:
+        meta = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    if not isinstance(meta, dict) or not meta.get("documents"):
+        return False
+    html_sources = {
+        item.get("source") for item in meta.get("extracted", [])
+        if isinstance(item, dict) and item.get("method") == "html"
+        and isinstance(item.get("text_path"), str)
+        and (out_dir / item["text_path"]).is_file()
+    }
+    if not {"raw/notice_common.html", "raw/notice_documents.html"} <= html_sources:
+        return False
+    for doc in meta["documents"]:
+        if not isinstance(doc, dict):
+            return False
+        if doc.get("status") == "skipped":
+            if str(doc.get("title") or "").strip().lower().endswith(".xlsx"):
+                return False
+            continue
+        if doc.get("status") != "downloaded":
+            return False
+        rel = doc.get("path")
+        if not isinstance(rel, str) or not (out_dir / rel).is_file():
+            return False
+        if rel.lower().endswith(".xlsx"):
+            matches = [
+                item for item in meta.get("extracted", [])
+                if isinstance(item, dict) and item.get("source") == rel
+                and item.get("method") == "xlsx-csv"
+            ]
+            if len(matches) != 1 or not all(
+                isinstance(sheet.get("csv_path"), str)
+                and (out_dir / sheet["csv_path"]).is_file()
+                for sheet in matches[0].get("sheets", [])
+            ):
+                return False
+    return not any(
+        isinstance(item, dict) and item.get("method") in {"pending", "error"}
+        for item in meta.get("extracted", [])
+    )
+
+
+def _kind_from_url(url: str) -> str | None:
+    parts = urlparse(url).path.split("/")
+    try:
+        kind = parts[parts.index("notice") + 1]
+    except (ValueError, IndexError):
+        return None
+    return kind if kind in NOTICE_KINDS else None
 
 
 def probe_notice_kind(
@@ -163,17 +219,28 @@ async def _fetch_notice_body(
     urls: dict[str, str] | None = None
     pages: dict[str, str] = {}
     finals: dict[str, str] = {}
+    existing_meta_path = out_dir / "meta.json"
+    try:
+        existing_meta = json.loads(existing_meta_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        existing_meta = {}
 
     for candidate in kinds:
         candidate_urls = notice_urls(procurement_id, candidate)
-        got = False
+        candidate_pages: dict[str, str] = {}
+        candidate_finals: dict[str, str] = {}
+        candidate_downloaded: set[str] = set()
         for key in ("documents", "common"):
             dest = raw_dir / f"notice_{key}.html"
             if dest.is_file() and dest.stat().st_size >= 1500 and candidate == kinds[0]:
                 saved = await asyncio.to_thread(dest.read_text, encoding="utf-8")
                 if _page_ok(saved, procurement_id):
-                    pages[key] = saved
-                    got = True
+                    candidate_pages[key] = saved
+                    saved_url = existing_meta.get(f"{key}_url")
+                    if key == "common":
+                        saved_url = existing_meta.get("card_url")
+                    if isinstance(saved_url, str):
+                        candidate_finals[key] = saved_url
                     continue
             try:
                 data, _ctype, final = await download_url(
@@ -193,14 +260,25 @@ async def _fetch_notice_body(
             if not _page_ok(html, procurement_id):
                 errors.append(f"{candidate}/{key}: short or not a card")
                 continue
-            await asyncio.to_thread(dest.write_text, html, encoding="utf-8")
-            pages[key] = html
-            finals[key] = final
-            got = True
+            candidate_pages[key] = html
+            candidate_finals[key] = final
+            candidate_downloaded.add(key)
         if forbidden:
             break
-        if got:
-            notice_kind = candidate
+        if {"documents", "common"} <= candidate_pages.keys():
+            document_kind = _kind_from_url(candidate_finals.get("documents", ""))
+            card_kind = _kind_from_url(candidate_finals.get("common", ""))
+            if document_kind and card_kind and document_kind != card_kind:
+                errors.append(f"{candidate}: documents/common redirect to different notice kinds")
+                continue
+            for key in candidate_downloaded:
+                await asyncio.to_thread(
+                    (raw_dir / f"notice_{key}.html").write_text,
+                    candidate_pages[key], encoding="utf-8",
+                )
+            pages = candidate_pages
+            finals = candidate_finals
+            notice_kind = document_kind or card_kind or candidate
             urls = candidate_urls
             break
 
@@ -229,11 +307,31 @@ async def _fetch_notice_body(
             if not _page_ok(html, procurement_id):
                 errors.append(f"{kinds[0]}/documents: short or not a card")
                 break
-            dest = raw_dir / "notice_documents.html"
-            await asyncio.to_thread(dest.write_text, html, encoding="utf-8")
-            pages["documents"] = html
-            finals["documents"] = final
-            notice_kind = kinds[0]
+            try:
+                common_data, _ctype, common_final = await download_url(
+                    retry_urls["common"], timeout=timeout, sleep_s=sleep_s,
+                    insecure=insecure, retries=1,
+                )
+                common_html = await asyncio.to_thread(decode_html, common_data)
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{kinds[0]}/common: {exc}")
+                continue
+            if not _page_ok(common_html, procurement_id):
+                errors.append(f"{kinds[0]}/common: short or not a card")
+                continue
+            document_kind = _kind_from_url(final)
+            card_kind = _kind_from_url(common_final)
+            if document_kind and card_kind and document_kind != card_kind:
+                errors.append(f"{kinds[0]}: documents/common redirect to different notice kinds")
+                continue
+            pages = {"documents": html, "common": common_html}
+            finals = {"documents": final, "common": common_final}
+            for key, page in pages.items():
+                await asyncio.to_thread(
+                    (raw_dir / f"notice_{key}.html").write_text,
+                    page, encoding="utf-8",
+                )
+            notice_kind = document_kind or card_kind or kinds[0]
             urls = retry_urls
             break
 

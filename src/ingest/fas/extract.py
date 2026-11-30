@@ -45,6 +45,8 @@ def sniff_format(path: Path) -> str | None:
             return "zip"
         if "word/document.xml" in names:
             return "docx"
+        if "xl/workbook.xml" in names:
+            return "xlsx"
         if "content.xml" in names and any(
             n.startswith("META-INF/") or n == "mimetype" for n in names
         ):
@@ -461,7 +463,12 @@ def extract_file(path: Path, *, ocr_fallback: bool = True) -> tuple[str, str]:
     if suffix in ARCHIVE_SUFFIXES:
         return "", f"archive:{suffix}"
     if suffix in {"xlsx", "xls"}:
-        return "", f"unsupported:{suffix}"
+        if suffix == "xlsx":
+            from ingest.fas.xlsx import extract_xlsx
+
+            text, _sheets = extract_xlsx(path)
+            return text, "xlsx-csv"
+        return "", "unsupported:xls"
     try:
         return extract_txt(path.read_bytes()), "txt-fallback"
     except Exception:
