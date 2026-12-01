@@ -73,6 +73,35 @@ def summarize(snapshot: dict) -> dict:
     return result
 
 
+def matches_expected_summary(result: dict, expected: dict) -> bool:
+    """Compare a frozen summary across Python versions without hiding metric drift."""
+    if not isinstance(expected, dict) or result.keys() != expected.keys():
+        return False
+    if result["cases"] != expected["cases"] or result["groups"] != expected["groups"]:
+        return False
+    if result["variants"].keys() != expected["variants"].keys():
+        return False
+    for variant, methods in result["variants"].items():
+        expected_methods = expected["variants"][variant]
+        if methods.keys() != expected_methods.keys():
+            return False
+        for method, cutoffs in methods.items():
+            expected_cutoffs = expected_methods[method]
+            if cutoffs.keys() != expected_cutoffs.keys():
+                return False
+            for cutoff, values in cutoffs.items():
+                frozen = expected_cutoffs[cutoff]
+                if values.keys() != frozen.keys():
+                    return False
+                for name, value in values.items():
+                    if name in {"recall", "ndcg"}:
+                        if not math.isclose(value, frozen[name], rel_tol=0, abs_tol=1e-12):
+                            return False
+                    elif value != frozen[name]:
+                        return False
+    return True
+
+
 def export_local(queries: Path, trace_path: Path) -> dict:
     source_rows = sorted((row for row in read_jsonl(queries) if row["split"] == "dev"),
                          key=lambda row: row["case_id"])
@@ -126,7 +155,7 @@ def main() -> None:
         args.snapshot.write_text(serialized, encoding="utf-8")
     snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
     result = summarize(snapshot)
-    if result != snapshot["expected"]:
+    if not matches_expected_summary(result, snapshot["expected"]):
         raise ValueError("snapshot metrics do not match expected values")
     print(f"{result['cases']} dev cases, {result['groups']} groups; stage={snapshot['stage']}")
     for variant in ("blind", "raw"):

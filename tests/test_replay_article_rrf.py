@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.replay_article_rrf import DEFAULT_SNAPSHOT, metrics, summarize
+from scripts.replay_article_rrf import DEFAULT_SNAPSHOT, matches_expected_summary, metrics, summarize
 
 
 def test_binary_article_metrics() -> None:
@@ -21,7 +21,7 @@ def test_binary_article_metrics() -> None:
 def test_frozen_dev_snapshot_matches_report() -> None:
     snapshot = json.loads(DEFAULT_SNAPSHOT.read_text(encoding="utf-8"))
     result = summarize(snapshot)
-    assert result == snapshot["expected"]
+    assert matches_expected_summary(result, snapshot["expected"])
     assert result["cases"] == 139
     assert result["groups"] == 128
     best = result["variants"]["blind"]["rrf_summary_dense_bm25"]["10"]
@@ -29,6 +29,21 @@ def test_frozen_dev_snapshot_matches_report() -> None:
     assert best["all_hit_count"] == 120
     assert round(best["recall"], 3) == 0.910
     assert round(best["ndcg"], 3) == 0.568
+
+
+def test_frozen_summary_rejects_metric_drift() -> None:
+    snapshot = json.loads(DEFAULT_SNAPSHOT.read_text(encoding="utf-8"))
+    result = summarize(snapshot)
+    expected = copy.deepcopy(snapshot["expected"])
+    best = expected["variants"]["blind"]["rrf_summary_dense_bm25"]["10"]
+    original_recall = best["recall"]
+    best["recall"] = original_recall + 1e-14
+    assert matches_expected_summary(result, expected)
+    best["recall"] = original_recall + 1e-6
+    assert not matches_expected_summary(result, expected)
+    best["recall"] = original_recall
+    best["hit_count"] += 1
+    assert not matches_expected_summary(result, expected)
 
 
 def test_snapshot_contains_no_case_text_or_holdout() -> None:
