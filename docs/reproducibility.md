@@ -150,8 +150,9 @@ review**: идентификаторы и исходные пути удален
 Отдельный неизменяемый release должен содержать: (1) обработанные `dev`
 запросы `blind_query`/`raw_query`, `gold_articles`, `case_group_id` и
 `edition_id`; (2) проверенную редакцию корпуса; (3) 84 замороженные сводки;
-(4) manifest с SHA-256 и revision весов dense-модели. Holdout хранить отдельно
-от dev и не публиковать его gold до однократной внешней оценки. Тексты
+(4) manifest с SHA-256 и revision весов dense-модели. Holdout gold и
+покейсовые trace хранить отдельно от публичного dev-релиза; однократная
+проверка holdout уже выполнена, опубликован только агрегированный отчёт. Тексты
 жалоб/условий в таком release необходимо проверить на персональные данные,
 реквизиты и права на распространение. Автоматическое обезличивание меняет
 запрос и может изменить ранги, поэтому после него нужен **новый** прогон;
@@ -164,12 +165,7 @@ review**: идентификаторы и исходные пути удален
 chunk/evidence pipeline с cross-encoder — отдельная серия экспериментов на
 52/22; смешивать её оценки с нынешними 139 кейсами нельзя.
 
-Перед публикацией кода нужно включить в коммит не только этот документ и
-snapshot, но и пока неотслеживаемые зависимости нового CLI:
-`src/index/article_cards.py`, `src/index/article_condition.py`,
-`scripts/run_article_condition_eval.py`, `scripts/eval_article42_sections.py`,
-`scripts/eval_article7_verbatim.py`, `scripts/eval_article7_thematic_cards.py`,
-`scripts/analyze_article7_facets.py`, `scripts/eval_article23_cards.py`, а
-также новые `scripts/{replay_article_rrf,run_frozen_article_rrf,prepare_article_repro_release}.py`
-и их тесты. До коммита этих файлов чистый клон не сможет выполнить модельный
-прогон, даже если данные будут опубликованы.
+Код article-stage, CLI для frozen-прогона, подготовки кандидата релиза и
+replay метрик вместе с тестами уже входят в эту ветку. Дальнейший публичный
+релиз ограничен проверкой и публикацией подготовленных входов, а не
+отсутствием кода в Git.
