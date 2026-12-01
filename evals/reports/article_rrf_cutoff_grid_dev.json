@@ -1,0 +1,3868 @@
+{
+  "split": "dev",
+  "cases": 139,
+  "groups": 128,
+  "queries_sha256": "1c0a70d71a732e0d84e9cb9601d73ca6020ef1a6514dbb0884d6b0ca8d6daf89",
+  "trace_sha256": "336d38433cf394c5c62b9f1b206bb4231752b55fc413a1b915bdcc8ebbcdee57",
+  "pool_sizes": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    84
+  ],
+  "rrf_ks": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60
+  ],
+  "frozen": {
+    "pool_size": 84,
+    "k": 30,
+    "weights": [
+      1,
+      1
+    ]
+  },
+  "variants": {
+    "blind": {
+      "grid": {
+        "10": {
+          "5": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5309863181949261,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5272987313875077,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "20": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 119,
+            "recall": 0.8117505995203836,
+            "ndcg": 0.5258580609162986,
+            "all_hit_count": 106,
+            "mean_union_size": 16.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "20": {
+          "5": {
+            "hit_count": 121,
+            "recall": 0.829736211031175,
+            "ndcg": 0.5517732403829113,
+            "all_hit_count": 109,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 11,
+              "gold_exited": 6,
+              "hit_gained": 5,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 1,
+                "art.42": 2,
+                "art.7": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "10": {
+            "hit_count": 120,
+            "recall": 0.8321342925659473,
+            "ndcg": 0.5491404904753091,
+            "all_hit_count": 111,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 14,
+              "gold_exited": 7,
+              "hit_gained": 5,
+              "hit_lost": 4,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 2,
+                "art.42": 2,
+                "art.7": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 116,
+            "recall": 0.8069544364508393,
+            "ndcg": 0.5352567134084315,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 3,
+            "vs_previous_n": {
+              "gold_entered": 14,
+              "gold_exited": 11,
+              "hit_gained": 5,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.5360583292562223,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 3,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.537517492406572,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.537517492406572,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 5,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "35": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.5376682110904869,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 5,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.5377318852403984,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 5,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "45": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.5372476812646771,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "50": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.5375629600476904,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "55": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.5375629600476904,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "60": {
+            "hit_count": 117,
+            "recall": 0.8105515587529976,
+            "ndcg": 0.5375629600476904,
+            "all_hit_count": 108,
+            "mean_union_size": 32.1294964028777,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 15,
+              "gold_exited": 11,
+              "hit_gained": 6,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          }
+        },
+        "30": {
+          "5": {
+            "hit_count": 127,
+            "recall": 0.8752997601918465,
+            "ndcg": 0.565246998003117,
+            "all_hit_count": 116,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 10,
+              "gold_exited": 2,
+              "hit_gained": 8,
+              "hit_lost": 2,
+              "exited_articles": {
+                "art.33": 1,
+                "art.7": 1
+              }
+            }
+          },
+          "10": {
+            "hit_count": 127,
+            "recall": 0.8752997601918465,
+            "ndcg": 0.5638374673394235,
+            "all_hit_count": 116,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 13,
+            "vs_previous_n": {
+              "gold_entered": 12,
+              "gold_exited": 6,
+              "hit_gained": 11,
+              "hit_lost": 4,
+              "exited_articles": {
+                "art.31": 1,
+                "art.42": 1,
+                "art.7": 4
+              }
+            }
+          },
+          "15": {
+            "hit_count": 128,
+            "recall": 0.8752997601918465,
+            "ndcg": 0.5585679864569131,
+            "all_hit_count": 115,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 11,
+            "vs_previous_n": {
+              "gold_entered": 14,
+              "gold_exited": 5,
+              "hit_gained": 13,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.31": 2,
+                "art.33": 1,
+                "art.42": 1,
+                "art.7": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 127,
+            "recall": 0.8621103117505995,
+            "ndcg": 0.5524472138339136,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 17,
+            "vs_previous_n": {
+              "gold_entered": 14,
+              "gold_exited": 9,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.42": 1,
+                "art.7": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5537134682851879,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 27,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5532082610815426,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 45,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "35": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5538707221488607,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 34,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5542783309530382,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 26,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "45": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.553922677024422,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 18,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "50": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5542379558074353,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 15,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "55": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5539648955346161,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 15,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "60": {
+            "hit_count": 127,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5540136292225522,
+            "all_hit_count": 112,
+            "mean_union_size": 45.65467625899281,
+            "identical_top10_to_frozen": 11,
+            "vs_previous_n": {
+              "gold_entered": 13,
+              "gold_exited": 8,
+              "hit_gained": 13,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          }
+        },
+        "40": {
+          "5": {
+            "hit_count": 124,
+            "recall": 0.8525179856115108,
+            "ndcg": 0.5567747377312835,
+            "all_hit_count": 113,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 6,
+              "hit_gained": 1,
+              "hit_lost": 4,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 1,
+                "art.42": 4
+              }
+            }
+          },
+          "10": {
+            "hit_count": 122,
+            "recall": 0.8321342925659473,
+            "ndcg": 0.5495726894011149,
+            "all_hit_count": 109,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 7,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 12,
+              "hit_gained": 3,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 1,
+                "art.42": 9,
+                "art.8": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 126,
+            "recall": 0.8537170263788969,
+            "ndcg": 0.5505147778528623,
+            "all_hit_count": 111,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 11,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 9,
+              "hit_gained": 3,
+              "hit_lost": 5,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 1,
+                "art.42": 6,
+                "art.8": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 129,
+            "recall": 0.8741007194244604,
+            "ndcg": 0.5548936085010097,
+            "all_hit_count": 113,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 25,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 3,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.31": 1,
+                "art.42": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 129,
+            "recall": 0.8776978417266187,
+            "ndcg": 0.5581293426600517,
+            "all_hit_count": 114,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 44,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 2,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.31": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 129,
+            "recall": 0.8812949640287769,
+            "ndcg": 0.5589780583395378,
+            "all_hit_count": 115,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 91,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.8": 1
+              }
+            }
+          },
+          "35": {
+            "hit_count": 129,
+            "recall": 0.8812949640287769,
+            "ndcg": 0.5595794670169597,
+            "all_hit_count": 115,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 57,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.8": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.560899315149157,
+            "all_hit_count": 116,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 40,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5605436612205408,
+            "all_hit_count": 116,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5608415574983379,
+            "all_hit_count": 116,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 23,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585749745134914,
+            "all_hit_count": 115,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 23,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "60": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585464836477683,
+            "all_hit_count": 115,
+            "mean_union_size": 57.568345323741006,
+            "identical_top10_to_frozen": 16,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          }
+        },
+        "50": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8597122302158273,
+            "ndcg": 0.5568009683429027,
+            "all_hit_count": 113,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 2,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.23": 1,
+                "art.42": 1
+              }
+            }
+          },
+          "10": {
+            "hit_count": 123,
+            "recall": 0.8393285371702638,
+            "ndcg": 0.5506802004014331,
+            "all_hit_count": 110,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 3,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 125,
+            "recall": 0.842925659472422,
+            "ndcg": 0.5471369585347746,
+            "all_hit_count": 109,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 12,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 4,
+              "hit_gained": 2,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.33": 3,
+                "art.42": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 131,
+            "recall": 0.8884892086330936,
+            "ndcg": 0.5589739945345676,
+            "all_hit_count": 115,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 131,
+            "recall": 0.8920863309352518,
+            "ndcg": 0.562288548794122,
+            "all_hit_count": 116,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 55,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 131,
+            "recall": 0.89568345323741,
+            "ndcg": 0.5631372644736081,
+            "all_hit_count": 117,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 124,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.89568345323741,
+            "ndcg": 0.5637386731510301,
+            "all_hit_count": 117,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 68,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5650585212832273,
+            "all_hit_count": 118,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 49,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5605436612205408,
+            "all_hit_count": 116,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 34,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5608415574983379,
+            "all_hit_count": 116,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585749745134914,
+            "all_hit_count": 115,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585464836477683,
+            "all_hit_count": 115,
+            "mean_union_size": 67.43884892086331,
+            "identical_top10_to_frozen": 22,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "60": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5592872989759698,
+            "all_hit_count": 114,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 123,
+            "recall": 0.842925659472422,
+            "ndcg": 0.5528428719016777,
+            "all_hit_count": 111,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 3,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 125,
+            "recall": 0.8501199040767387,
+            "ndcg": 0.5504036977233949,
+            "all_hit_count": 111,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 11,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 131,
+            "recall": 0.89568345323741,
+            "ndcg": 0.5618730522904718,
+            "all_hit_count": 117,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 131,
+            "recall": 0.8992805755395683,
+            "ndcg": 0.5649953823530095,
+            "all_hit_count": 118,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 56,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9100719424460432,
+            "ndcg": 0.5677670731058814,
+            "all_hit_count": 120,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 135,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 0,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.8992805755395683,
+            "ndcg": 0.5650137759336491,
+            "all_hit_count": 118,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 69,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5650585212832273,
+            "all_hit_count": 118,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 49,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5605436612205408,
+            "all_hit_count": 116,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 34,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5608415574983379,
+            "all_hit_count": 116,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585749745134914,
+            "all_hit_count": 115,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585464836477683,
+            "all_hit_count": 115,
+            "mean_union_size": 74.93525179856115,
+            "identical_top10_to_frozen": 22,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "70": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8609112709832134,
+            "ndcg": 0.5581949654850586,
+            "all_hit_count": 113,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 1,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "10": {
+            "hit_count": 121,
+            "recall": 0.8249400479616307,
+            "ndcg": 0.547078815120017,
+            "all_hit_count": 108,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 2,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 3,
+              "hit_gained": 0,
+              "hit_lost": 2,
+              "exited_articles": {
+                "art.31": 1,
+                "art.42": 1,
+                "art.7": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 124,
+            "recall": 0.842925659472422,
+            "ndcg": 0.5480566843262215,
+            "all_hit_count": 110,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 9,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 1,
+              "hit_gained": 0,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 130,
+            "recall": 0.8884892086330936,
+            "ndcg": 0.5597934492234367,
+            "all_hit_count": 116,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 27,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 1,
+              "hit_gained": 0,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.31": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 130,
+            "recall": 0.8920863309352518,
+            "ndcg": 0.5629157792859744,
+            "all_hit_count": 117,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 53,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 1,
+              "hit_gained": 0,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.31": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9100719424460432,
+            "ndcg": 0.5677670731058814,
+            "all_hit_count": 120,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 137,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.8992805755395683,
+            "ndcg": 0.5650137759336491,
+            "all_hit_count": 118,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 69,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5650585212832273,
+            "all_hit_count": 118,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 49,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5605436612205408,
+            "all_hit_count": 116,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 34,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5608415574983379,
+            "all_hit_count": 116,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585749745134914,
+            "all_hit_count": 115,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585464836477683,
+            "all_hit_count": 115,
+            "mean_union_size": 80.66906474820144,
+            "identical_top10_to_frozen": 22,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "80": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8609112709832134,
+            "ndcg": 0.5579803350829458,
+            "all_hit_count": 113,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 121,
+            "recall": 0.8249400479616307,
+            "ndcg": 0.547078815120017,
+            "all_hit_count": 108,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 2,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 124,
+            "recall": 0.842925659472422,
+            "ndcg": 0.5480566843262215,
+            "all_hit_count": 110,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 7,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "20": {
+            "hit_count": 130,
+            "recall": 0.8884892086330936,
+            "ndcg": 0.5597934492234367,
+            "all_hit_count": 116,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 27,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 130,
+            "recall": 0.8920863309352518,
+            "ndcg": 0.5629157792859744,
+            "all_hit_count": 117,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 53,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9100719424460432,
+            "ndcg": 0.5677670731058814,
+            "all_hit_count": 120,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 138,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.8992805755395683,
+            "ndcg": 0.5650137759336491,
+            "all_hit_count": 118,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 69,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5650585212832273,
+            "all_hit_count": 118,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 49,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5605436612205408,
+            "all_hit_count": 116,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 34,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5608415574983379,
+            "all_hit_count": 116,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585749745134914,
+            "all_hit_count": 115,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585464836477683,
+            "all_hit_count": 115,
+            "mean_union_size": 83.79136690647482,
+            "identical_top10_to_frozen": 22,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "84": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8609112709832134,
+            "ndcg": 0.5579803350829458,
+            "all_hit_count": 113,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 121,
+            "recall": 0.8249400479616307,
+            "ndcg": 0.546950265072912,
+            "all_hit_count": 108,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 2,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 124,
+            "recall": 0.842925659472422,
+            "ndcg": 0.5480566843262215,
+            "all_hit_count": 110,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 7,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "20": {
+            "hit_count": 130,
+            "recall": 0.8884892086330936,
+            "ndcg": 0.5597934492234367,
+            "all_hit_count": 116,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 26,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 130,
+            "recall": 0.8920863309352518,
+            "ndcg": 0.5629157792859744,
+            "all_hit_count": 117,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 53,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9100719424460432,
+            "ndcg": 0.5677670731058814,
+            "all_hit_count": 120,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 139,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.8992805755395683,
+            "ndcg": 0.5650137759336491,
+            "all_hit_count": 118,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 69,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5650585212832273,
+            "all_hit_count": 118,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 49,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5605436612205408,
+            "all_hit_count": 116,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 34,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5608415574983379,
+            "all_hit_count": 116,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585749745134914,
+            "all_hit_count": 115,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 128,
+            "recall": 0.8764988009592326,
+            "ndcg": 0.5585464836477683,
+            "all_hit_count": 115,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 22,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        }
+      },
+      "intervals_vs_frozen": {
+        "N20_k5": {
+          "hit": {
+            "delta": -0.07913669064748201,
+            "low": -0.12751677852348994,
+            "high": -0.037037037037037035
+          },
+          "recall": {
+            "delta": -0.0803357314148681,
+            "low": -0.1271604938271605,
+            "high": -0.039529914529914535
+          }
+        },
+        "N20_k30": {
+          "hit": {
+            "delta": -0.1079136690647482,
+            "low": -0.16666666666666666,
+            "high": -0.05517241379310345
+          },
+          "recall": {
+            "delta": -0.09952038369304557,
+            "low": -0.15450121654501217,
+            "high": -0.04964539007092199
+          }
+        },
+        "N40_k15": {
+          "hit": {
+            "delta": -0.04316546762589928,
+            "low": -0.08270676691729323,
+            "high": -0.0070921985815602835
+          },
+          "recall": {
+            "delta": -0.05635491606714628,
+            "low": -0.09796437659033079,
+            "high": -0.017412935323383085
+          }
+        },
+        "N50_k30": {
+          "hit": {
+            "delta": -0.007194244604316547,
+            "low": -0.022222222222222223,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": -0.014388489208633094,
+            "low": -0.03333333333333333,
+            "high": 0.0
+          }
+        },
+        "N60_k30": {
+          "hit": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "N84_k20": {
+          "hit": {
+            "delta": -0.014388489208633094,
+            "low": -0.037037037037037035,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": -0.02158273381294964,
+            "low": -0.046762589928057555,
+            "high": -0.0035211267605633804
+          }
+        },
+        "N84_k35": {
+          "hit": {
+            "delta": -0.007194244604316547,
+            "low": -0.022727272727272728,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": -0.01079136690647482,
+            "low": -0.02962962962962963,
+            "high": 0.0
+          }
+        }
+      }
+    },
+    "raw": {
+      "grid": {
+        "10": {
+          "5": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5402397271103433,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5404550573806955,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "20": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 119,
+            "recall": 0.8141486810551559,
+            "ndcg": 0.5395131167075196,
+            "all_hit_count": 106,
+            "mean_union_size": 16.654676258992804,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "20": {
+          "5": {
+            "hit_count": 125,
+            "recall": 0.8609112709832134,
+            "ndcg": 0.5699800550999495,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 16,
+              "gold_exited": 7,
+              "hit_gained": 10,
+              "hit_lost": 4,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 2,
+                "art.42": 2,
+                "art.7": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "10": {
+            "hit_count": 125,
+            "recall": 0.86810551558753,
+            "ndcg": 0.5705927927718686,
+            "all_hit_count": 116,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 2,
+            "vs_previous_n": {
+              "gold_entered": 18,
+              "gold_exited": 7,
+              "hit_gained": 10,
+              "hit_lost": 4,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 2,
+                "art.42": 2,
+                "art.7": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 121,
+            "recall": 0.8453237410071942,
+            "ndcg": 0.5574077247501852,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 19,
+              "gold_exited": 11,
+              "hit_gained": 10,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5611099912002351,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5620519318734111,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5612269957674433,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 6,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "35": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5613777144513582,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 6,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5614413886012697,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 6,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "45": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5604584548275153,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 5,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "50": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5596356543320229,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 5,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "55": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5596356543320229,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 5,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          },
+          "60": {
+            "hit_count": 122,
+            "recall": 0.8489208633093526,
+            "ndcg": 0.5596356543320229,
+            "all_hit_count": 114,
+            "mean_union_size": 32.10791366906475,
+            "identical_top10_to_frozen": 4,
+            "vs_previous_n": {
+              "gold_entered": 20,
+              "gold_exited": 11,
+              "hit_gained": 11,
+              "hit_lost": 8,
+              "exited_articles": {
+                "art.23": 1,
+                "art.33": 3,
+                "art.42": 2,
+                "art.7": 4,
+                "art.8": 1
+              }
+            }
+          }
+        },
+        "30": {
+          "5": {
+            "hit_count": 128,
+            "recall": 0.8800959232613909,
+            "ndcg": 0.5729702807688615,
+            "all_hit_count": 116,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 2,
+            "vs_previous_n": {
+              "gold_entered": 5,
+              "gold_exited": 2,
+              "hit_gained": 4,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1,
+                "art.7": 1
+              }
+            }
+          },
+          "10": {
+            "hit_count": 129,
+            "recall": 0.8872901678657075,
+            "ndcg": 0.5770714414803655,
+            "all_hit_count": 117,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 5,
+            "vs_previous_n": {
+              "gold_entered": 7,
+              "gold_exited": 5,
+              "hit_gained": 7,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.31": 1,
+                "art.42": 1,
+                "art.7": 3
+              }
+            }
+          },
+          "15": {
+            "hit_count": 129,
+            "recall": 0.882494004796163,
+            "ndcg": 0.5704147120398184,
+            "all_hit_count": 116,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 13,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 5,
+              "hit_gained": 9,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.31": 2,
+                "art.33": 1,
+                "art.42": 1,
+                "art.7": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 128,
+            "recall": 0.8693045563549161,
+            "ndcg": 0.5671727197169972,
+            "all_hit_count": 113,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 18,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 9,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.42": 1,
+                "art.7": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.5698490157116265,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 30,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.5683543123029151,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 43,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "35": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.5683740231347078,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 36,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.5685917035182533,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "45": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.567737319791604,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 19,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "50": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.5669145192961116,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 18,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "55": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.5666414590232924,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 18,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          },
+          "60": {
+            "hit_count": 128,
+            "recall": 0.8729016786570744,
+            "ndcg": 0.5666414590232924,
+            "all_hit_count": 114,
+            "mean_union_size": 45.74820143884892,
+            "identical_top10_to_frozen": 15,
+            "vs_previous_n": {
+              "gold_entered": 9,
+              "gold_exited": 8,
+              "hit_gained": 9,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.14": 1,
+                "art.31": 2,
+                "art.33": 4,
+                "art.7": 1
+              }
+            }
+          }
+        },
+        "40": {
+          "5": {
+            "hit_count": 125,
+            "recall": 0.8621103117505995,
+            "ndcg": 0.5662666501016457,
+            "all_hit_count": 114,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 4,
+              "hit_gained": 1,
+              "hit_lost": 4,
+              "exited_articles": {
+                "art.31": 1,
+                "art.42": 3
+              }
+            }
+          },
+          "10": {
+            "hit_count": 128,
+            "recall": 0.8800959232613909,
+            "ndcg": 0.573206645925589,
+            "all_hit_count": 116,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 5,
+              "hit_gained": 3,
+              "hit_lost": 4,
+              "exited_articles": {
+                "art.31": 1,
+                "art.42": 3,
+                "art.7": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 132,
+            "recall": 0.9016786570743405,
+            "ndcg": 0.574910091390758,
+            "all_hit_count": 118,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 11,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 2,
+              "hit_gained": 3,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.31": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 130,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5712991699128315,
+            "all_hit_count": 115,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 24,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 2,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.31": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 130,
+            "recall": 0.8872901678657075,
+            "ndcg": 0.5742664856333435,
+            "all_hit_count": 116,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 41,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 2,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.31": 1,
+                "art.8": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5740468850072511,
+            "all_hit_count": 117,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 90,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.8": 1
+              }
+            }
+          },
+          "35": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5740055434491477,
+            "all_hit_count": 117,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 66,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.8": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5741595496827817,
+            "all_hit_count": 117,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 42,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.8": 1
+              }
+            }
+          },
+          "45": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5732789276495673,
+            "all_hit_count": 117,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 29,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.8": 1
+              }
+            }
+          },
+          "50": {
+            "hit_count": 130,
+            "recall": 0.8932853717026379,
+            "ndcg": 0.5735181209870142,
+            "all_hit_count": 118,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 25,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 0,
+              "hit_gained": 2,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 25,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "60": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 57.62589928057554,
+            "identical_top10_to_frozen": 21,
+            "vs_previous_n": {
+              "gold_entered": 4,
+              "gold_exited": 1,
+              "hit_gained": 2,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          }
+        },
+        "50": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8657074340527577,
+            "ndcg": 0.5650753086751129,
+            "all_hit_count": 114,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "10": {
+            "hit_count": 128,
+            "recall": 0.8800959232613909,
+            "ndcg": 0.5720847993539525,
+            "all_hit_count": 116,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 130,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5694193685786526,
+            "all_hit_count": 115,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 13,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 4,
+              "hit_gained": 1,
+              "hit_lost": 3,
+              "exited_articles": {
+                "art.33": 3,
+                "art.42": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 131,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5732999528793543,
+            "all_hit_count": 116,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 23,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 131,
+            "recall": 0.894484412470024,
+            "ndcg": 0.5763460887003786,
+            "all_hit_count": 117,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 55,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5761264880742862,
+            "all_hit_count": 118,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 122,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5760851465161829,
+            "all_hit_count": 118,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 83,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5762391527498169,
+            "all_hit_count": 118,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 56,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5732789276495673,
+            "all_hit_count": 117,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 37,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 130,
+            "recall": 0.8932853717026379,
+            "ndcg": 0.5735181209870142,
+            "all_hit_count": 118,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 67.49640287769785,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "60": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8693045563549161,
+            "ndcg": 0.56756163930818,
+            "all_hit_count": 115,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 128,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5742474708541971,
+            "all_hit_count": 117,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 1,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5726861077672729,
+            "all_hit_count": 117,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 11,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5761990106352584,
+            "all_hit_count": 118,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 22,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 131,
+            "recall": 0.9016786570743405,
+            "ndcg": 0.5790529222592662,
+            "all_hit_count": 119,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 56,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9124700239808153,
+            "ndcg": 0.5807562967065595,
+            "all_hit_count": 121,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 135,
+            "vs_previous_n": {
+              "gold_entered": 3,
+              "gold_exited": 0,
+              "hit_gained": 1,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.9016786570743405,
+            "ndcg": 0.5773602492988019,
+            "all_hit_count": 119,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 84,
+            "vs_previous_n": {
+              "gold_entered": 2,
+              "gold_exited": 1,
+              "hit_gained": 1,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5762391527498169,
+            "all_hit_count": 118,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 56,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5732789276495673,
+            "all_hit_count": 117,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 37,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 130,
+            "recall": 0.8932853717026379,
+            "ndcg": 0.5735181209870142,
+            "all_hit_count": 118,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 75.03597122302158,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "70": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8693045563549161,
+            "ndcg": 0.5675490673608242,
+            "all_hit_count": 115,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 126,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5675562342825412,
+            "all_hit_count": 113,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 4,
+              "hit_gained": 0,
+              "hit_lost": 2,
+              "exited_articles": {
+                "art.31": 1,
+                "art.42": 2,
+                "art.7": 1
+              }
+            }
+          },
+          "15": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5702787685677638,
+            "all_hit_count": 116,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 8,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 1,
+              "hit_gained": 0,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.42": 1
+              }
+            }
+          },
+          "20": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5741194075682232,
+            "all_hit_count": 117,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 21,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 1,
+              "hit_gained": 0,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.31": 1
+              }
+            }
+          },
+          "25": {
+            "hit_count": 130,
+            "recall": 0.894484412470024,
+            "ndcg": 0.5769733191922309,
+            "all_hit_count": 118,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 54,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 1,
+              "hit_gained": 0,
+              "hit_lost": 1,
+              "exited_articles": {
+                "art.31": 1
+              }
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9124700239808153,
+            "ndcg": 0.5807562967065595,
+            "all_hit_count": 121,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 137,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.9016786570743405,
+            "ndcg": 0.5773602492988019,
+            "all_hit_count": 119,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 84,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5762391527498169,
+            "all_hit_count": 118,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 56,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5732789276495673,
+            "all_hit_count": 117,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 37,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 130,
+            "recall": 0.8932853717026379,
+            "ndcg": 0.5735181209870142,
+            "all_hit_count": 118,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 80.68345323741008,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "80": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8693045563549161,
+            "ndcg": 0.5669831481237045,
+            "all_hit_count": 115,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 126,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5675562342825412,
+            "all_hit_count": 113,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5702787685677638,
+            "all_hit_count": 116,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 6,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "20": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5741194075682232,
+            "all_hit_count": 117,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 21,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 130,
+            "recall": 0.894484412470024,
+            "ndcg": 0.5769733191922309,
+            "all_hit_count": 118,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 54,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9124700239808153,
+            "ndcg": 0.5807562967065595,
+            "all_hit_count": 121,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 138,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.9016786570743405,
+            "ndcg": 0.5773602492988019,
+            "all_hit_count": 119,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 84,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5762391527498169,
+            "all_hit_count": 118,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 56,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5732789276495673,
+            "all_hit_count": 117,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 37,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 130,
+            "recall": 0.8932853717026379,
+            "ndcg": 0.5735181209870142,
+            "all_hit_count": 118,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 83.80575539568345,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        },
+        "84": {
+          "5": {
+            "hit_count": 126,
+            "recall": 0.8693045563549161,
+            "ndcg": 0.5669831481237045,
+            "all_hit_count": 115,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 0,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "10": {
+            "hit_count": 126,
+            "recall": 0.8633093525179856,
+            "ndcg": 0.5674276842354361,
+            "all_hit_count": 113,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 1,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "15": {
+            "hit_count": 129,
+            "recall": 0.8836930455635491,
+            "ndcg": 0.5702787685677638,
+            "all_hit_count": 116,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 6,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "20": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5741194075682232,
+            "all_hit_count": 117,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 20,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "25": {
+            "hit_count": 130,
+            "recall": 0.894484412470024,
+            "ndcg": 0.5769733191922309,
+            "all_hit_count": 118,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 54,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "30": {
+            "hit_count": 132,
+            "recall": 0.9124700239808153,
+            "ndcg": 0.5807562967065595,
+            "all_hit_count": 121,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 139,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "35": {
+            "hit_count": 131,
+            "recall": 0.9016786570743405,
+            "ndcg": 0.5773602492988019,
+            "all_hit_count": 119,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 84,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "40": {
+            "hit_count": 131,
+            "recall": 0.8980815347721822,
+            "ndcg": 0.5762391527498169,
+            "all_hit_count": 118,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 56,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "45": {
+            "hit_count": 130,
+            "recall": 0.8908872901678657,
+            "ndcg": 0.5732789276495673,
+            "all_hit_count": 117,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 37,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "50": {
+            "hit_count": 130,
+            "recall": 0.8932853717026379,
+            "ndcg": 0.5735181209870142,
+            "all_hit_count": 118,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "55": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 32,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          },
+          "60": {
+            "hit_count": 129,
+            "recall": 0.8860911270983214,
+            "ndcg": 0.5712515380021677,
+            "all_hit_count": 117,
+            "mean_union_size": 84,
+            "identical_top10_to_frozen": 28,
+            "vs_previous_n": {
+              "gold_entered": 0,
+              "gold_exited": 0,
+              "hit_gained": 0,
+              "hit_lost": 0,
+              "exited_articles": {}
+            }
+          }
+        }
+      },
+      "intervals_vs_frozen": {
+        "N20_k5": {
+          "hit": {
+            "delta": -0.050359712230215826,
+            "low": -0.09027777777777778,
+            "high": -0.015267175572519083
+          },
+          "recall": {
+            "delta": -0.051558752997601924,
+            "low": -0.0916030534351145,
+            "high": -0.018796992481203006
+          }
+        },
+        "N20_k30": {
+          "hit": {
+            "delta": -0.07194244604316546,
+            "low": -0.1223021582733813,
+            "high": -0.028169014084507043
+          },
+          "recall": {
+            "delta": -0.06354916067146284,
+            "low": -0.10874704491725769,
+            "high": -0.023284313725490197
+          }
+        },
+        "N40_k15": {
+          "hit": {
+            "delta": 0.0,
+            "low": -0.02127659574468085,
+            "high": 0.021739130434782608
+          },
+          "recall": {
+            "delta": -0.01079136690647482,
+            "low": -0.03435114503816794,
+            "high": 0.011450381679389313
+          }
+        },
+        "N50_k30": {
+          "hit": {
+            "delta": -0.007194244604316547,
+            "low": -0.022222222222222223,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": -0.014388489208633094,
+            "low": -0.03333333333333333,
+            "high": 0.0
+          }
+        },
+        "N60_k30": {
+          "hit": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "N84_k20": {
+          "hit": {
+            "delta": -0.014388489208633094,
+            "low": -0.037037037037037035,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": -0.02158273381294964,
+            "low": -0.046762589928057555,
+            "high": -0.0035211267605633804
+          }
+        },
+        "N84_k35": {
+          "hit": {
+            "delta": -0.007194244604316547,
+            "low": -0.022727272727272728,
+            "high": 0.0
+          },
+          "recall": {
+            "delta": -0.01079136690647482,
+            "low": -0.02962962962962963,
+            "high": 0.0
+          }
+        }
+      }
+    }
+  }
+}
