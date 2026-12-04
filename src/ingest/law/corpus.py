@@ -12,7 +12,7 @@ from pathlib import Path
 
 from schemas.corpus import Chunk, NormUnit
 
-PART_RE = re.compile(r"^(\d+)\.\s+(.*)$", re.S)
+PART_RE = re.compile(r"^(\d+(?:\.\d+)?)\.\s+(.*)$", re.S)
 POINT_RE = re.compile(r"^(\d+(?:\.\d+)?)\)\s+(.*)$", re.S)
 SUBPOINT_RE = re.compile(r"^([а-яёa-z])\)\s+(.*)$", re.S | re.I)
 ARTICLE_RE = re.compile(r"^Статья\s+(\d+(?:\.\d+)?)\.?\s*(.*)$")

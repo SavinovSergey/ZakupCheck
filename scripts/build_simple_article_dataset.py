@@ -74,7 +74,8 @@ def build_dataset(rows: list[dict], documents_root: Path) -> list[dict]:
         seen.add(case_id)
         group = row["case_group_id"]
         articles = row["gold_articles"]
-        if not group or not row.get("complaint_argument") or not articles or not row.get("linked_decision_path"):
+        if (not group or not row.get("complaint_argument") or not articles
+                or not row.get("gold_norms") or not row.get("linked_decision_path")):
             raise ValueError(f"incomplete confirmed row: {case_id}")
         if not {norm["article"] for norm in row.get("gold_norms", [])}.issubset(articles):
             raise ValueError(f"norm outside article labels: {case_id}")
@@ -110,6 +111,7 @@ def build_dataset(rows: list[dict], documents_root: Path) -> list[dict]:
                 "source_batch": row["source_batch"],
                 "complaint_source": row.get("complaint_source"),
                 "decision_path": row["linked_decision_path"],
+                **({"fas_exact_norms": row["fas_exact_norms"]} if row.get("fas_exact_norms") else {}),
             },
         })
     return sorted(result, key=lambda row: row["case_id"])
@@ -217,6 +219,8 @@ def main() -> None:
     manifest = build_manifest(dataset, hashlib.sha256(source_bytes).hexdigest())
     if (manifest["cases"], manifest["groups"]) != (args.expected_cases, args.expected_groups):
         raise ValueError(f"unexpected dataset size: {manifest['cases']} cases, {manifest['groups']} groups")
+    if manifest["unresolved_exact_norm_cases"]:
+        raise ValueError(f"unresolved gold norms: {manifest['unresolved_exact_norm_cases']} cases")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     args.requests_dir.mkdir(parents=True, exist_ok=True)

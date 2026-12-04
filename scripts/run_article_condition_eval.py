@@ -63,7 +63,8 @@ def eligible_rows(path: Path, split: str) -> list[dict]:
     selected = [row for row in rows if row["split"] == split]
     if len(selected) != expected or len({row["case_id"] for row in selected}) != expected:
         raise ValueError("split size or IDs changed")
-    if any(row["status"] not in {"verified_original", "verified_anchor", "verified_manual"} for row in selected):
+    if any(row["status"] not in {"verified_original", "verified_anchor", "verified_manual",
+                                  "source_verified_span"} for row in selected):
         pending = [row["case_id"] for row in selected if row["status"] == "needs_manual_review"]
         raise ValueError(f"{len(pending)} complaint arguments still need review; see local query audit")
     if len({row["case_group_id"] for row in selected}) < 1:

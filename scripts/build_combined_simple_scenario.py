@@ -57,6 +57,15 @@ def promoted_groups(rows: list[dict], target_cases: int) -> list[str]:
     return selected
 
 
+def validate_new_gold(row: dict, norm_ids: set[str]) -> None:
+    gold_norms = row["target"]["gold_norms"]
+    resolutions = row["corpus_audit"]["gold_norm_resolution"]
+    if (not gold_norms or len(resolutions) != len(gold_norms)
+            or any(result["status"] != "found" or result["norm_id"] not in norm_ids
+                   for result in resolutions)):
+        raise ValueError(f"new case lacks addressable gold norm: {row['case_id']}")
+
+
 def old_case_row(item: dict, cases_dir: Path, notices_root: Path, norm_ids: set[str]) -> dict:
     case = json.loads((cases_dir / f"{item['case_id']}.json").read_text(encoding="utf-8"))
     if (item["status"] != "include" or case["annotation_status"] != "verified"
@@ -134,6 +143,7 @@ def combine(new_rows: list[dict], old_rows: list[dict], *, holdout_target: int,
     promoted_set = set(promoted)
     combined = []
     for row in new:
+        validate_new_gold(row, norm_ids)
         copy = {**row, "source_cohort": "new_positive"}
         if copy["case_group_id"] in promoted_set:
             copy["split"] = "holdout"

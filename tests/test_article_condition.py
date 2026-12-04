@@ -41,11 +41,13 @@ def test_citation_groups_and_mixed() -> None:
     )
 
 
-def test_query_uses_same_claim_and_reports_truncation() -> None:
-    text, cut = render_query("слово " * 30, ["условие"], max_tokens=20)
-    assert cut and text.startswith("Довод участника:")
-    full, cut = render_query("лишняя лицензия", ["условие"])
-    assert not cut and "Оспариваемое условие: условие" in full
+def test_query_keeps_complete_argument_and_all_claims() -> None:
+    argument = "слово " * 300
+    first = "условие " * 300
+    second = "второе условие " * 300
+    text, cut = render_query(argument, [first, second])
+    assert not cut
+    assert text == f"Довод участника: {argument.strip()}\nОспариваемое условие: {first.strip()}\n{second.strip()}"
 
 
 def test_multi_cards_collapse_and_candidates_are_unique() -> None:

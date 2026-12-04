@@ -39,6 +39,17 @@ DIRECT_NORM = re.compile(
     r"(?:(?:част[ьи]|ч\.)\s*(\d+)\s*)?"
     r"(?:стать[ьи]|ст\.)\s*(\d+)", re.IGNORECASE
 )
+SUBPOINT_LOCATOR = re.compile(r"^(\d+(?:\.\d+)?)\([а-яёa-z]\)$", re.IGNORECASE)
+
+
+def corpus_gold_norms(norms: list[dict]) -> list[dict]:
+    """Project a cited subpoint onto its addressable parent point."""
+    projected = []
+    for norm in norms:
+        point = norm.get("point")
+        match = SUBPOINT_LOCATOR.fullmatch(point) if isinstance(point, str) else None
+        projected.append({**norm, "point": match.group(1)} if match else norm)
+    return projected
 
 
 def direct_norms_from_fas_quote(quote: str, articles: list[str]) -> list[dict]:
@@ -174,7 +185,10 @@ def build_rows(first: list[dict], prefilter: list[dict], second: list[dict],
                     if legal["status"] == "confirmed":
                         row["article_status"] = "confirmed_article"
                         row["gold_articles"] = article_ids(legal["norms"])
-                        row["gold_norms"] = [n for n in legal["norms"] if n.get("law") == "44-ФЗ"]
+                        source_norms = [n for n in legal["norms"] if n.get("law") == "44-ФЗ"]
+                        row["gold_norms"] = corpus_gold_norms(source_norms)
+                        if row["gold_norms"] != source_norms:
+                            row["fas_exact_norms"] = source_norms
                         row["fas_support"] = legal["fas_support"]
                         row["fas_norm_finding"] = legal["fas_norm_finding"]
                         row["article_review_note"] = "Existing claim-specific FAS label; exact locator not required for this task."

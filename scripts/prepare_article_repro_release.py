@@ -48,7 +48,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queries", type=Path, default=ANALYSIS / "article_condition_queries.jsonl")
     parser.add_argument("--summaries", type=Path, default=ANALYSIS / "article_summaries_deepseek.jsonl")
-    parser.add_argument("--corpus", type=Path, default=ROOT / "data/law/2026-08-04/norm_units.jsonl")
+    parser.add_argument("--corpus", type=Path, default=ROOT / "data/law/2026-08-04-frozen/norm_units.jsonl")
     parser.add_argument("--out-dir", type=Path, default=PUBLIC / "article_rrf_unreviewed")
     args = parser.parse_args()
     if not args.out_dir.resolve().is_relative_to(PUBLIC.resolve()):
