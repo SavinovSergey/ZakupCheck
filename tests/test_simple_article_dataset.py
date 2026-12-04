@@ -70,6 +70,13 @@ def test_unconfirmed_rows_are_excluded(tmp_path):
     assert build_dataset([row("a", "p", status="needs_claim_specific_fas_review")], tmp_path) == []
 
 
+def test_confirmed_row_requires_gold_norm(tmp_path):
+    source = row("a", "p")
+    source["gold_norms"] = []
+    with pytest.raises(ValueError, match="incomplete confirmed row"):
+        build_dataset([source], tmp_path)
+
+
 def test_corpus_audit_builds_only_compatible_requests(tmp_path):
     notices = tmp_path / "notices"
     edition_dir = tmp_path / "law"

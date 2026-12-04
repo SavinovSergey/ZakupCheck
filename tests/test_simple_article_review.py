@@ -23,6 +23,14 @@ def test_explicit_norm_locator_is_extracted_without_guessing_point():
     assert review.direct_norms_from_fas_quote("нарушившим требования 33, 42 статей", ["33", "42"]) == []
 
 
+def test_subpoint_gold_uses_addressable_parent_without_changing_citation():
+    cited = [{"law": "44-ФЗ", "article": "14", "part": "2", "point": "1(б)"}]
+    assert review.corpus_gold_norms(cited) == [
+        {"law": "44-ФЗ", "article": "14", "part": "2", "point": "1"}
+    ]
+    assert cited[0]["point"] == "1(б)"
+
+
 def test_ready_condition_is_not_a_legal_label(monkeypatch, tmp_path):
     decision = tmp_path / "decision.txt"
     decision.write_text("ФАС признала нарушение статьи 33", encoding="utf-8")

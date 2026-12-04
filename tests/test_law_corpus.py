@@ -97,6 +97,25 @@ def test_build_norm_units_ids_and_levels() -> None:
     assert not any(":p.1:a" in u.norm_id or u.norm_id.endswith(":a") for u in units)
 
 
+def test_decimal_part_after_points_is_separate_norm_and_chunk() -> None:
+    pairs = [
+        ("article_title", "Статья 96. Обеспечение исполнения контракта"),
+        ("body", "8. Исключения из требования обеспечения."),
+        ("body", "1) Для казенного учреждения;"),
+        ("body", "2) Для кредитной услуги;"),
+        ("body", "8.1. Участник СМП освобождается от обеспечения при выполнении условий."),
+        ("body", "9. Следующая часть."),
+    ]
+    articles = parse_articles(_blocks_from_pairs(pairs))
+    assert [part.number for part in articles[0].parts] == ["8", "8.1", "9"]
+    units = build_norm_units("ed", articles)
+    by_id = {unit.norm_id: unit for unit in units}
+    assert "44FZ:ed:art.96:ch.8.1" in by_id
+    assert "8.1." not in by_id["44FZ:ed:art.96:ch.8"].text
+    chunks = build_structural_chunks("ed", articles)
+    assert any(chunk.norm_ids == ["44FZ:ed:art.96:ch.8.1"] for chunk in chunks)
+
+
 def test_chunk_short_part_keeps_part_level() -> None:
     articles = parse_articles(_blocks_from_pairs(SAMPLE_PAIRS))
     chunks = build_structural_chunks("2026-08-04", articles, max_chunk=2000)

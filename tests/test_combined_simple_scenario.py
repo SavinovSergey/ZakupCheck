@@ -22,6 +22,20 @@ def test_promoted_groups_are_deterministic_and_whole():
         combined.promoted_groups(rows, 5)
 
 
+def test_new_case_requires_addressable_gold_norm():
+    row = {"case_id": "new", "target": {"gold_norms": [{"article": "96", "part": "8.1"}]},
+           "corpus_audit": {"gold_norm_resolution": [
+               {"status": "found", "norm_id": "44FZ:ed:art.96:ch.8.1"}]}}
+    combined.validate_new_gold(row, {"44FZ:ed:art.96:ch.8.1"})
+    row["corpus_audit"]["gold_norm_resolution"][0]["status"] = "not_found_in_corpus"
+    with pytest.raises(ValueError, match="lacks addressable gold norm"):
+        combined.validate_new_gold(row, {"44FZ:ed:art.96:ch.8.1"})
+    row["target"]["gold_norms"] = []
+    row["corpus_audit"]["gold_norm_resolution"] = []
+    with pytest.raises(ValueError, match="lacks addressable gold norm"):
+        combined.validate_new_gold(row, set())
+
+
 def test_old_case_is_converted_to_gold_free_request(tmp_path):
     cases = tmp_path / "cases"
     cases.mkdir()
