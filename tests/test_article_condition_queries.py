@@ -52,3 +52,35 @@ def test_build_queries_only_exposes_argument_and_claim(tmp_path) -> None:
     assert item["source"]["source_sha256"] == hashlib.sha256(complaint.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match="stale reviewed source"):
         build_rows([row], {"c": {"source_sha256": "bad"}}, {"c": source_row})
+
+
+def test_build_queries_keeps_multiple_verified_claim_fragments(tmp_path) -> None:
+    complaint = tmp_path / "complaint.txt"
+    complaint.write_text("Оспариваем два противоречивых условия извещения.", encoding="utf-8")
+    notice = tmp_path / "notice.txt"
+    notice.write_text("Первое условие. Второе условие.", encoding="utf-8")
+    source = complaint.read_text(encoding="utf-8")
+    notice_text = notice.read_text(encoding="utf-8")
+    first = "Первое условие."
+    second = "Второе условие."
+    row = {
+        "case_id": "c", "case_group_id": "g", "split": "holdout",
+        "source_cohort": "new_positive", "target": {"gold_articles": ["33"]},
+        "input": {"complaint_argument": source, "notice_fragment": {
+            "path": str(notice), "quote": first,
+            "source_sha256": sha(notice_text),
+        }},
+        "pipeline_request": {"edition_id": "2026-08-04", "fragments": [
+            {"role": "claim", "path": str(notice), "char_start": 0,
+             "char_end": len(first)},
+            {"role": "claim", "path": str(notice),
+             "char_start": notice_text.index(second), "char_end": len(notice_text)},
+        ]},
+    }
+    source_row = {"complaint_source": str(complaint), "argument_provenance": {
+        "anchor_char_start": 0, "anchor_char_end": len(source),
+        "anchor_quote": source, "source_sha256": sha(source),
+    }}
+    query = build_rows([row], {}, {"c": source_row})[0]
+    assert first in query["blind_query"] and second in query["blind_query"]
+    assert not query["blind_truncated"]

@@ -92,7 +92,7 @@ def build_rows(combined: list[dict], review: dict[str, dict], source_rows: dict[
             if not notice_path.is_absolute():
                 notice_path = ROOT / "data/raw/notices" / notice_path
             notice_text = notice_path.read_text(encoding="utf-8")
-            if (claims != [expected_claim["quote"]]
+            if (expected_claim["quote"] not in claims
                     or sha(notice_text) != expected_claim["source_sha256"]):
                 raise ValueError(f"{case_id}: contested notice source changed")
         if row["source_cohort"] == "original_verified":
@@ -120,16 +120,23 @@ def build_rows(combined: list[dict], review: dict[str, dict], source_rows: dict[
                               "source_sha256": prior["complaint_source_sha256"]}
             start, end, similarity = suggested_span(source, row["input"]["complaint_argument"], anchor)
             status = "verified_anchor" if anchor else "needs_manual_review"
-            if case_id in review:
-                choice = review[case_id]
-                if choice["source_sha256"] != sha(source):
-                    raise ValueError(f"{case_id}: stale reviewed source")
-                start = choice.get("char_start", start)
-                end = choice.get("char_end", end)
-                if not 0 <= start < end <= len(source):
-                    raise ValueError(f"{case_id}: reviewed span outside source")
-                status = "verified_manual"
-            start, end = align_word_boundaries(source, start, end)
+        if case_id in review:
+            choice = review[case_id]
+            if choice.get("path"):
+                candidate = Path(choice["path"]).resolve(strict=True)
+                complaint_root = (ROOT / "data/raw/fas").resolve(strict=True)
+                if not candidate.is_relative_to(complaint_root):
+                    raise ValueError(f"{case_id}: reviewed source outside raw complaints")
+                source_path = candidate
+                source = source_path.read_text(encoding="utf-8")
+            if choice["source_sha256"] != sha(source):
+                raise ValueError(f"{case_id}: stale reviewed source")
+            start = choice.get("char_start", start)
+            end = choice.get("char_end", end)
+            if not 0 <= start < end <= len(source):
+                raise ValueError(f"{case_id}: reviewed span outside source")
+            status = "source_verified_span" if choice.get("selection_rule") else "verified_manual"
+        start, end = align_word_boundaries(source, start, end)
         raw = source[start:end]
         blind = blind_argument(raw)
         if not raw.strip() or not blind.strip() or not 0 <= start < end <= len(source):
@@ -146,6 +153,7 @@ def build_rows(combined: list[dict], review: dict[str, dict], source_rows: dict[
                                          "char_start": start, "char_end": end, "quote": raw},
             "argument_summary": row.get("input", {}).get("complaint_argument"),
             "source_similarity_hint": round(similarity, 3),
+            "selection_rule": review.get(case_id, {}).get("selection_rule"),
             "citation_group": group, "mixed_refs": mixed, "article_refs": refs,
             "visible_article_refs": visible_refs,
             "gold_articles": row["target"]["gold_articles"],
@@ -160,21 +168,33 @@ def main() -> None:
     parser.add_argument("--combined", type=Path, default=ANALYSIS / "simple_scenario_combined.jsonl")
     parser.add_argument("--source-review", type=Path, default=ANALYSIS / "simple_article_review.jsonl")
     parser.add_argument("--adjudication", type=Path, default=ANALYSIS / "argument_norm_adjudication_batch2.jsonl")
-    parser.add_argument("--manual-review", type=Path, default=ANALYSIS / "article_condition_raw_review.jsonl")
+    parser.add_argument("--manual-review", type=Path,
+                        default=ANALYSIS / "article_condition_full_argument_review.jsonl")
     parser.add_argument("--output", type=Path, default=ANALYSIS / "article_condition_queries.jsonl")
     args = parser.parse_args()
     combined = read_jsonl(args.combined)
     source_rows = {row["complaint_number"]: row for row in read_jsonl(args.source_review)}
     adjudicated = {row["complaint_number"]: row for row in read_jsonl(args.adjudication)}
-    review_rows = read_jsonl(args.manual_review) if args.manual_review.exists() else []
+    if not args.manual_review.exists():
+        raise FileNotFoundError(
+            f"full argument review is missing: {args.manual_review}; "
+            "run scripts/materialize_full_complaint_arguments.py first"
+        )
+    review_rows = read_jsonl(args.manual_review)
     reviews = {row["case_id"]: row for row in review_rows}
     if len(reviews) != len(review_rows) or set(reviews) - {row["case_id"] for row in combined}:
         raise ValueError("manual review contains duplicate or unknown case IDs")
     if len(combined) != 189 or {row["split"] for row in combined} != {"dev", "holdout"}:
         raise ValueError("combined split changed")
+    if args.manual_review.name == "article_condition_full_argument_review.jsonl" and (
+            len(review_rows) != len(combined)
+            or set(reviews) != {row["case_id"] for row in combined}):
+        raise ValueError("full argument review must cover every case")
     rows = build_rows(combined, reviews, source_rows, adjudicated)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    # Full OCR arguments can contain Unicode line-separator characters.
+    # Escape them so readers using splitlines() still see one JSON object per line.
+    args.output.write_text("".join(json.dumps(row, ensure_ascii=True) + "\n" for row in rows), encoding="utf-8")
     from collections import Counter
     print(json.dumps({"rows": len(rows), "status": dict(Counter(row["status"] for row in rows)),
                       "split": dict(Counter(row["split"] for row in rows))}, ensure_ascii=False))

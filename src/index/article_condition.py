@@ -57,25 +57,17 @@ def citation_group(raw: str, gold_articles: Sequence[str]) -> tuple[str, bool, l
     return ("correct" if correct else "wrong"), correct and bool(set(refs) - gold), refs
 
 
-def render_query(argument: str, claim_fragments: Sequence[str], *, max_tokens: int = 256) -> tuple[str, bool]:
-    """Identical lexical-token budget and template for all retrievers."""
+def render_query(argument: str, claim_fragments: Sequence[str]) -> tuple[str, bool]:
+    """Render the complete argument and contested notice text for retrieval.
+
+    The boolean remains in the return value for the existing query file schema.
+    It is always false because this layer no longer clips source evidence.
+    """
     if not argument.strip() or not claim_fragments or any(not part.strip() for part in claim_fragments):
         raise ValueError("argument and at least one claim fragment are required")
-    if max_tokens < 16:
-        raise ValueError("max_tokens must be at least 16")
     argument = argument.strip()
     claim = "\n".join(part.strip() for part in claim_fragments)
-    # Reserve space for both sides: a long complaint must not erase the
-    # contested notice condition from a truncated query.
-    def clip(value: str, budget: int) -> tuple[str, bool]:
-        matches = list(re.finditer(r"(?iu)[0-9a-zа-яё]+", value))
-        if len(matches) <= budget:
-            return value, False
-        return value[: matches[budget - 1].end()], True
-
-    argument, arg_cut = clip(argument, max_tokens // 2 - 3)
-    claim, claim_cut = clip(claim, max_tokens - max_tokens // 2 - 3)
-    return f"Довод участника: {argument}\nОспариваемое условие: {claim}", arg_cut or claim_cut
+    return f"Довод участника: {argument}\nОспариваемое условие: {claim}", False
 
 
 def rank_card_scores(cards: Sequence[ArticleCard], scores: Sequence[float]) -> list[str]:
