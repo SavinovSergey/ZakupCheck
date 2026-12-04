@@ -14,6 +14,8 @@ from pathlib import Path
 import sys
 import time
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
@@ -34,6 +36,67 @@ EXPECTED_CORPUS = "c8287339c1139fda5853322658c3909121f3b7dbd14aff99c49146ab71a61
 EXPECTED_CARDS = "e598807f50f99e8ee95f3b08bc50443a545442d509134667591ed4a991b3f5f8"
 EXPECTED_QUERIES = "1c0a70d71a732e0d84e9cb9601d73ca6020ef1a6514dbb0884d6b0ca8d6daf89"
 EXPECTED_SUMMARIES = "d0fca983b02b01a1207da3dc0be012462d93e3bed8efa514d1ec099377519749"
+LOCAL_DENSE_MODEL = ROOT / "data/analysis/models/bge-m3-russian-legal"
+QUERY_MAX_TOKENS = 8192
+QUERY_WINDOW_OVERLAP = 256
+QUERY_VIEWS = ("blind", "raw", "blind_argument_only")
+
+
+def query_token_count(tokenizer, text: str) -> int:
+    return len(tokenizer(DENSE_QUERY_PREFIX + text, truncation=False,
+                         verbose=False)["input_ids"])
+
+
+def query_text(row: dict, view: str) -> str:
+    if view == "blind_argument_only":
+        argument, separator, claim = row["blind_query"].partition("\nОспариваемое условие:")
+        if not separator or not claim.strip():
+            raise ValueError(f"missing claim boundary: {row['case_id']}")
+        return argument
+    return row[f"{view}_query"]
+
+
+def dense_query_windows(query: str, tokenizer, *, max_tokens: int = QUERY_MAX_TOKENS,
+                        overlap: int = QUERY_WINDOW_OVERLAP) -> list[str]:
+    """Cover a complete long argument with overlapping query views.
+
+    The contested claim, when present, is repeated in every view. Short
+    queries remain byte-for-byte unchanged.
+    """
+    if query_token_count(tokenizer, query) <= max_tokens:
+        return [query]
+    argument, separator, claim = query.partition("\nОспариваемое условие:")
+    lead = "Довод участника: "
+    if not argument.startswith(lead) or (separator and not claim.strip()):
+        raise ValueError("long query has no argument boundary")
+    argument = argument[len(lead):]
+    suffix = separator + claim
+    fixed = query_token_count(tokenizer, lead + suffix)
+    capacity = max_tokens - fixed - 32
+    if capacity <= overlap:
+        raise ValueError("claim leaves no room for an argument window")
+    offsets = tokenizer(argument, add_special_tokens=False, return_offsets_mapping=True,
+                        truncation=False, verbose=False)["offset_mapping"]
+    if not offsets:
+        raise ValueError("empty argument")
+    windows = []
+    start = 0
+    while start < len(offsets):
+        end = min(start + capacity, len(offsets))
+        while True:
+            left = 0 if start == 0 else offsets[start][0]
+            right = len(argument) if end == len(offsets) else offsets[end - 1][1]
+            window = lead + argument[left:right] + suffix
+            if query_token_count(tokenizer, window) <= max_tokens:
+                break
+            end -= 32
+            if end <= start:
+                raise ValueError("could not fit argument window")
+        windows.append(window)
+        if end == len(offsets):
+            break
+        start = max(start + 1, end - overlap)
+    return windows
 
 
 def build_representations(edition_dir: Path, summaries: Path) -> tuple[list, list, list]:
@@ -77,10 +140,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queries", type=Path, default=ROOT / "data/analysis/article_condition_queries.jsonl")
     parser.add_argument("--summaries", type=Path, default=ROOT / "data/analysis/article_summaries_deepseek.jsonl")
-    parser.add_argument("--edition-dir", type=Path, default=ROOT / "data/law/2026-08-04")
-    parser.add_argument("--dense-model", default=DENSE_MODEL)
+    parser.add_argument("--edition-dir", type=Path, default=ROOT / "data/law/2026-08-04-frozen")
+    parser.add_argument("--dense-model", default=str(LOCAL_DENSE_MODEL if LOCAL_DENSE_MODEL.exists()
+                                                      else DENSE_MODEL))
     parser.add_argument("--split", choices=("dev", "holdout"), default="dev",
                         help="holdout is a one-shot evaluation of the frozen dev configuration")
+    parser.add_argument("--views", nargs="+", choices=QUERY_VIEWS, default=("blind", "raw"),
+                        help="query views to evaluate; argument-only is for dev ablation")
     parser.add_argument("--max-cases", type=int, help="Smoke test on first N dev cases; not a reported metric")
     parser.add_argument("--verify-trace", type=Path, help="Optional local historical trace to compare rankings")
     parser.add_argument("--verify-snapshot", nargs="?", type=Path, const=DEFAULT_SNAPSHOT,
@@ -91,6 +157,10 @@ def main() -> None:
         parser.error("--max-cases must be positive")
     if args.split == "holdout" and (args.max_cases or args.verify_trace or args.verify_snapshot):
         parser.error("holdout requires the full frozen run without dev trace/snapshot checks")
+    if args.split == "holdout" and tuple(args.views) != ("blind", "raw"):
+        parser.error("holdout only supports the frozen blind/raw views")
+    if (args.verify_trace or args.verify_snapshot) and "blind_argument_only" in args.views:
+        parser.error("historical traces do not contain the argument-only view")
     if args.split == "holdout" and args.out is None:
         parser.error("holdout requires --out under gitignored data/analysis/")
     if args.out:
@@ -114,6 +184,13 @@ def main() -> None:
                                          document_prefix="", max_tokens=512)
     started = time.perf_counter()
     vectors = normalize(encoder.encode([card.text for card in dense], prefix=""))
+    # Article cards retain their frozen 512-token representation. Complaint
+    # arguments are now complete and must use the model's full query window.
+    tokenizer = encoder.model.tokenizer
+    query_lengths = [query_token_count(tokenizer, query_text(row, variant))
+        for row in rows for variant in args.views]
+    encoder.model.max_seq_length = QUERY_MAX_TOKENS
+    encoder.max_tokens = QUERY_MAX_TOKENS
     structural_bm25 = Bm25Index(card_chunks(structural, "2026-08-04"))
     lexical_bm25 = Bm25Index(card_chunks(lexical, "2026-08-04"))
     card_build_s = time.perf_counter() - started
@@ -122,19 +199,26 @@ def main() -> None:
     snapshot_by_id = {case["id"]: case for case in snapshot["cases"]} if snapshot else {}
     if snapshot is not None and (snapshot.get("split") != "dev" or len(snapshot_by_id) != 139):
         raise ValueError("expected complete public dev snapshot")
-    output = {"corpus_sha256": digest, "cards_sha256": EXPECTED_CARDS, "model": str(args.dense_model),
+    output = {"corpus_sha256": digest, "cards_sha256": EXPECTED_CARDS,
+              "queries_sha256": hashlib.sha256(args.queries.read_bytes()).hexdigest(),
+              "summaries_sha256": hashlib.sha256(args.summaries.read_bytes()).hexdigest(),
+              "model": str(args.dense_model),
+              "query_max_tokens": QUERY_MAX_TOKENS, "query_window_overlap": QUERY_WINDOW_OVERLAP,
+              "longest_query_tokens": max(query_lengths), "views": list(args.views),
               "split": args.split, "partial": args.max_cases is not None, "card_build_s": card_build_s, "cases": []}
     for row in rows:
         if snapshot is not None and sorted(snapshot_by_id[row["case_id"]]["gold"]) != sorted(row["gold_articles"]):
             raise ValueError(f"gold mismatch: {row['case_id']}")
         case = {"case_id": row["case_id"], "case_group_id": row["case_group_id"],
                 "gold_articles": row["gold_articles"], "rankings": {}}
-        for variant in ("blind", "raw"):
-            query = row[f"{variant}_query"]
+        for variant in args.views:
+            query = query_text(row, variant)
             started = time.perf_counter()
-            vector = normalize(encoder.encode([query], prefix=DENSE_QUERY_PREFIX))[0]
+            windows = dense_query_windows(query, tokenizer)
+            window_vectors = normalize(encoder.encode(windows, prefix=DENSE_QUERY_PREFIX))
             tokens = tokenize(query)
-            dense_rank = rank_cards(dense, vectors @ vector)
+            dense_scores = (vectors @ window_vectors.T).max(axis=1)
+            dense_rank = rank_cards(dense, dense_scores)
             lexical_rank = rank_cards(lexical, lexical_bm25._bm25.get_scores(tokens))
             structural_rank = rank_cards(structural, structural_bm25._bm25.get_scores(tokens))
             rankings = {method: result[:10] for method, result in
@@ -148,10 +232,11 @@ def main() -> None:
                 if rankings != expected:
                     raise ValueError(f"snapshot ranking mismatch: {row['case_id']}:{variant}")
             case["rankings"][variant] = rankings
+            case.setdefault("query_windows", {})[variant] = len(windows)
             case.setdefault("latency_ms", {})[variant] = round((time.perf_counter() - started) * 1000, 1)
         output["cases"].append(case)
         print(f"scored {len(output['cases'])}/{len(rows)}", flush=True)
-    for variant in ("blind", "raw"):
+    for variant in args.views:
         for method in METHODS:
             scored = [metrics(case["gold_articles"], case["rankings"][variant][method], 10)
                       for case in output["cases"]]
