@@ -1,0 +1,64 @@
+{
+  "name": "exact_norm_dev_v5_soft_length",
+  "source_method": "length_0.25_pool40",
+  "selection_status": "user_selected_comparison_baseline",
+  "cohort": {
+    "split": "dev",
+    "cases": 129,
+    "gold_occurrences": 164,
+    "gold_level": "all_specific"
+  },
+  "retrieval": {
+    "article_top_k": 5,
+    "chunk_corpus": "m700",
+    "query": "full_argument_plus_claim",
+    "dense_window": 8192,
+    "local_window_selector": "raw_bm25",
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25
+    },
+    "global_fusion": "equal_weight_rrf_before_representative_filter",
+    "rrf_k": 30,
+    "candidate_pool": 40,
+    "final_score": "raw_rrf / max(1, ceil(len(original_text)/3))^0.25",
+    "budget_chunks": 20,
+    "budget_estimated_tokens": 3000
+  },
+  "expected": {
+    "norms": 95,
+    "cases": 65,
+    "strict": 83,
+    "coverage": 0.4259149549404083,
+    "pool_hits": 103,
+    "gains": 15,
+    "losses": 3,
+    "delta": 0.0710594315245478,
+    "ci": [
+      0.021794871794871797,
+      0.1259541984732824
+    ],
+    "median_chunks": 20,
+    "median_tokens": 2941,
+    "loss_reasons": {
+      "found": 95,
+      "budget_selection_miss": 8,
+      "article_top5_miss": 20,
+      "candidate_pool_miss": 41
+    }
+  },
+  "input_sha256": {
+    "cases": "37ffa6e0e5f7b517aa85bcafe393b0029dbf1d7639f8cd91e3e64b843b7e5377",
+    "queries": "8ab8cdd09380f79c1e4db24eeccbd40896fb3351cb8abcef1760d28a75deb455",
+    "source_queries": "4c7014674c6659faf75bf72c7d61017803418c40da432b1b672acbcb2bd59c6e",
+    "article_fusion": "343d282aefb86a720f6509ae1ee7ed2ffece89b05aa61b543070c7f0f9d386f7",
+    "article_bm25_views": "f519aa3227261dfdd65d74bd9d5ed4b77a7a2212201786c25156f253e0fbce4a",
+    "article_dense_reserve": "1eea0b5329680267bebb3d66ec70034a30a9c77a51daf0769f628d95b8397e64",
+    "chunks": "618464a36416938977a592cb4224755e0fc1742d4e98d25805425c6edeb17ec6",
+    "units": "a24917d32161cd35bbc3c25a36c3b164e0cd09c732f976454cdb6ac6969ee527"
+  },
+  "source_rows_sha256": "2eba1e9af15da91e36e252fdef07c4770a4b3e02572430bea79bed9454de5cd5",
+  "source_packs_sha256": "faaac7bd8767d607b0386f2cb9243d231796417588356903211dda189ac2ac14",
+  "source_script_sha256": "15bd598c96beac19a485b810a9db9340d4714e7bfe50c7c9ce8c17cdd6ee1e3a"
+}
