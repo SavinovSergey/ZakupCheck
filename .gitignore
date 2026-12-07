@@ -52,4 +52,7 @@ evals/cases/*
 *.log
 .ipynb_checkpoints/
 
+# Personal CV drafts and exports are not project artifacts
+resume/
+
 Проект_44ФЗ_план.md

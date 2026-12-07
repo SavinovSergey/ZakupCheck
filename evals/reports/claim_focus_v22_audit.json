@@ -1,0 +1,21 @@
+{
+  "protocol": "Seed 2207; 16 dev arguments sampled after masking digits and deduplicating exact normalized text; 12 earlier development examples excluded. Labels assigned by manual source inspection before retrieval metrics. usable = contested condition and objection both visible; partial = relevant condition but objection or context is weak; wrong = selected text does not express the contested point.",
+  "reviews": [
+    {"case_id": "fas_2026_ooz_amkodor_loader_000804", "label": "usable", "reason": "Explains why the loader characteristics are excessive."},
+    {"case_id": "202600132489021285", "label": "partial", "reason": "Shows the disputed deadline and work scope, but not the full objection."},
+    {"case_id": "202600132489020715", "label": "usable", "reason": "States the disputed industrial safety expertise requirement and excessiveness."},
+    {"case_id": "202600125313001124", "label": "partial", "reason": "Captures penalty clauses, while the conflict between clauses is only partly visible."},
+    {"case_id": "202600128552001059", "label": "wrong", "reason": "Selects a general legal passage about the product code rather than the concrete contested condition."},
+    {"case_id": "202600134046002693", "label": "usable", "reason": "States that an experience requirement is missing from the notice."},
+    {"case_id": "202600170549002368", "label": "partial", "reason": "Captures access-key clauses but not the full objection to the restriction."},
+    {"case_id": "fas_2026_10005357", "label": "usable", "reason": "Captures the document requirement and why the claimant disputes it."},
+    {"case_id": "fas_2026_98006599", "label": "usable", "reason": "Captures allegedly excessive pressure and diameter characteristics."},
+    {"case_id": "fas_2026_56001987", "label": "usable", "reason": "Captures the alleged vendor lock-in and linked product compatibility claim."},
+    {"case_id": "202600134025002369", "label": "usable", "reason": "States the alleged failure to apply the national regime to cartridges."},
+    {"case_id": "202600114959013264", "label": "usable", "reason": "Captures the licensing requirement and the notice objection."},
+    {"case_id": "fas_2026_98006769", "label": "usable", "reason": "Captures the specific marker-length conflict in the product specification."},
+    {"case_id": "fas_2026_23003382", "label": "wrong", "reason": "Selects a repeated application instruction without the contested characteristics."},
+    {"case_id": "202600114959014109", "label": "partial", "reason": "Captures the exact certificate clause but no explicit reason for dispute."},
+    {"case_id": "202600127671001654", "label": "usable", "reason": "Captures the contradictory stent-length requirements and the objection."}
+  ]
+}
